@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Міський центр нерухомості - БТІ, технічна інвентаризація, оцінка нерухомості, проектування в Харкові">
+    <title>Міський центр нерухомості - БТІ Харків</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e40af;
+            --secondary-color: #0f766e;
+            --accent-color: #dc2626;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+        }
+
+        /* Header and Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1e3a8a 100%);
+            color: white;
+            padding: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-top {
+            background-color: rgba(0, 0, 0, 0.05);
+            padding: 0.75rem 0;
+            font-size: 0.875rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-top-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-info a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: #fbbf24;
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .language-switcher a {
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            transition: background-color 0.3s ease;
+        }
+
+        .language-switcher a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        nav {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1e3a8a 100%);
+            padding: 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo:hover {
+            opacity: 0.9;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 1rem 1.25rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-bottom: 3px solid #fbbf24;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            width: 200px;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #fbbf24;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1e3a8a 100%);
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #fbbf24;
+            color: var(--text-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: #f59e0b;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Section Spacing */
+        section {
+            padding: 4rem 0;
+        }
+
+        section.alt-bg {
+            background-color: white;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-8px);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), #1e3a8a);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-cols-1 {
+            grid-template-columns: 1fr;
+        }
+
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-highlight {
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(15, 118, 110, 0.1));
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+            margin: 2rem 0;
+            font-style: italic;
+        }
+
+        .services-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .services-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        .services-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        /* Collapsible Sections */
+        .section-group {
+            margin: 2rem 0;
+        }
+
+        .collapsible {
+            background: linear-gradient(135deg, var(--primary-color), #1e3a8a);
+            color: white;
+            cursor: pointer;
+            padding: 1.5rem;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .collapsible:hover {
+            background: linear-gradient(135deg, #1e3a8a, #1e40af);
+            transform: translateX(4px);
+        }
+
+        .collapsible.active {
+            background: linear-gradient(135deg, var(--secondary-color), #0d9488);
+        }
+
+        .collapsible-arrow {
+            transition: transform 0.3s ease;
+            font-size: 1.25rem;
+        }
+
+        .collapsible.active .collapsible-arrow {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--light-bg);
+            padding: 0;
+        }
+
+        .collapsible-content.show {
+            max-height: 1000px;
+            padding: 2rem;
+            border-radius: 0 0 8px 8px;
+            margin-bottom: 1rem;
+        }
+
+        .collapsible-content ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .collapsible-content li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        .collapsible-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Pricing Table */
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .pricing-table thead {
+            background: linear-gradient(135deg, var(--primary-color), #1e3a8a);
+            color: white;
+        }
+
+        .pricing-table th {
+            padding: 1.5rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .pricing-table td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pricing-table tbody tr:hover {
+            background-color: var(--light-bg);
+        }
+
+        .pricing-header {
+            background-color: var(--light-bg);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Contact Section */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .contact-value {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .contact-value a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-value a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        /* Form Styles */
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-group label .required {
+            color: var(--accent-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background-color: var(--light-bg);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group button {
+            background: linear-gradient(135deg, var(--primary-color), #1e3a8a);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .form-group button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, #1e3a8a, var(--primary-color));
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--text-dark), #111827);
+            color: white;
+            padding: 3rem 1.5rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-section h4 {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #fbbf24;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #fbbf24;
+            color: var(--text-dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.6s ease forwards;
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.6s ease forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .grid-cols-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top-content {
+                flex-direction: column;
+                gap: 0.5rem;
+                font-size: 0.8rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%;
+            }
+
+            .nav-container {
+                flex-wrap: wrap;
+                padding: 0.75rem 1.5rem;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-color);
+                flex-direction: column;
+                width: 100%;
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu a {
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .search-box {
+                width: 100%;
+                order: 3;
+                flex-basis: 100%;
+                margin-top: 0.5rem;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .hero {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            h2 {
+                font-size: 1.75rem;
+            }
+
+            h3 {
+                font-size: 1.25rem;
+            }
+
+            .grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .pricing-table {
+                font-size: 0.9rem;
+            }
+
+            .pricing-table th,
+            .pricing-table td {
+                padding: 0.75rem 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 2rem 0;
+            }
+
+            .contact-form,
+            .contact-info-box {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .logo-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+            }
+
+            .card {
+                padding: 1.25rem;
+            }
+
+            .about-highlight {
+                padding: 1rem;
+            }
+
+            .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            h2::after {
+                width: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="header-top-content">
+                <div class="contact-info">
+                    <span>📞 роб. +380(57)780-89-87</span>
+                    <span>📱 моб. +380(66)011-59-99</span>
+                    <span>📧 info@city-center.org.ua</span>
+                </div>
+                <div class="language-switcher">
+                    <a href="#ua">🇺🇦 Українська</a>
+                    <a href="#ru">🇷🇺 Русский</a>
+                    <a href="#en">🇬🇧 English</a>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-container">
+                <a href="#home" class="logo">
+                    <div class="logo-icon">🏢</div>
+                    <span>Міський центр нерухомості</span>
+                </a>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link">Головна</a></li>
+                    <li><a href="#about" class="nav-link">Про нас</a></li>
+                    <li><a href="#services" class="nav-link">Послуги</a></li>
+                    <li><a href="#pricing" class="nav-link">Ціни</a></li>
+                    <li><a href="#contacts" class="nav-link">Контакти</a></li>
+                </ul>
+                <div class="search-box">
+                    <input type="text" placeholder="Пошук..." id="searchInput">
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Міський центр нерухомості</h1>
+            <p>Професійні послуги з технічної інвентаризації, оцінки нерухомості та проектування в Харкові</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('contacts').scrollIntoView()">Замовити послугу</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('services').scrollIntoView()">Дізнатися більше</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="alt-bg" id="about">
+        <div class="container">
+            <h2>Про компанію</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Раді Вас вітати на офіційному сайті компанії <strong>«Міський центр нерухомості»</strong>. Наше підприємство веде свою діяльність в сфері супутньої оформлення прав власності на нерухомість в Харкові і області.</p>
+                    
+                    <p><strong>«Міський центр нерухомості»</strong> – це не просто бюро технічної інвентаризації (БТІ). Ми надаємо весь спектр послуг супутніх оформлення прав на нерухоме майно в комплексі.</p>
+
+                    <p>На відміну від комунального БТІ, фахівці нашої компанії надають допомогу в оформленні документів (технічний паспорт, робочий проект, технічний висновок) на житлову і комерційну нерухомість в Харкові і області, а також має свій проектний відділ, який займається розробкою та виготовленням проектів будівель і споруд, розробкою дизайну інтер'єру.</p>
+
+                    <p>У компанії «Міський центр нерухомості» технічну інвентаризацію (і паспортизацію) здійснюють <strong>сертифіковані інженери технічної інвентаризації</strong>. Орієнтація на потреби клієнта дозволяє нашій компанії проводити технічну інвентаризацію в найкоротші терміни.</p>
+                </div>
+
+                <div>
+                    <div class="card" style="margin-bottom: 2rem;">
+                        <h3 style="color: var(--secondary-color); margin-top: 0;">Коли ми вам корисні:</h3>
+                        <ul class="services-list">
+                            <li>Отримати свідоцтво про право власності на нерухомість</li>
+                            <li>Узаконити перепланування та самовільне будівництво</li>
+                            <li>Розробити робочий проект реконструкції</li>
+                            <li>Перевести квартиру в нежитловий фонд (і навпаки)</li>
+                            <li>Ввести в експлуатацію об'єкт нерухомості</li>
+                            <li>Отримати дозвіл на будівництво</li>
+                            <li>Виготовити технічний паспорт</li>
+                            <li>Підготувати технічний висновок</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-highlight">
+                        <p style="margin-bottom: 0;">«Ми не ставимо за мету бути винятковими фахівцями у всіх аспектах і галузях права. Навпаки, ми сфокусувалися на спектрі послуг пов'язаних з оформленням прав на нерухоме майно – і поставили за мету бути <strong>лідерами в цих питаннях</strong> і драйверами цієї галузі!»</p>
+                    </div>
+
+                    <p style="margin-top: 1.5rem; color: var(--text-dark);"><strong>🏛️ Повноправний член асоціації БТІ України «Укртехінвентаризація»</strong></p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 3rem; background: linear-gradient(135deg, rgba(30, 64, 175, 0.05), rgba(15, 118, 110, 0.05)); border-left: 4px solid var(--secondary-color);">
+                <h3>✅ Гарантії при співпраці з нами:</h3>
+                <ul class="services-list">
+                    <li>Послуги надаються на підставі Договору з прописаними термінами і вартістю</li>
+                    <li>Інтереси клієнтів надаються на підставі довіреності</li>
+                    <li>Розрахунок здійснюється поетапно по мірі виконання робіт</li>
+                    <li>Тільки легальні, робочі схеми отримання документів</li>
+                    <li>Надамо рекомендації при необхідності</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2>Послуги компанії</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem;">Офіційний сайт нашої компанії містить основну інформацію про всі послуги, які ми надаємо. На офіційному сайті Ви можете задавати питання з приводу оформлення, замовити виконання робіт, замовити дзвінок по телефону – протягом робочого дня ми Вам зателефонуємо.</p>
+
+            <div class="section-group">
+                <button class="collapsible" onclick="toggleCollapsible(this)">
+                    <span>📋 Технічна інвентаризація і паспортизація нерухомості</span>
+                    <span class="collapsible-arrow">▼</span>
+                </button>
+                <div class="collapsible-content">
+                    <p><strong>Технічний паспорт на нерухомість</strong> – це документ, який містить основні дані про об'єкт нерухомого майна, в якому вказуються розміри і позначки про переобладнання будівель, приміщень за підсумками проведення технічної інвентаризації.</p>
+                    
+                    <p>У свою чергу, <strong>технічна інвентаризація</strong> – це комплекс робіт з обстеження, обмірювання будівлі, конструктивних елементів приміщення з метою визначення його стану, зносу – з подальшим відображенням результатів в технічному паспорті об'єкта.</p>
+                    
+                    <p>Сертифікований фахівець проводить технічну інвентаризацію зобов'язаний зробити відмітку про самовільної переплануванні в техпаспорті, тобто відобразити всі зміни, зроблені без отриманого на те дозволу.</p>
+                    
+                    <p>Відповідно до Інструкції про порядок проведення технічної інвентаризації нерухомого майна від 10 липня 2001 року № 582/5773 з 1 січня 2013 року технічні паспорти на нерухомість мають право виготовляти не тільки БТІ, а й інші суб'єкти господарювання, що мають в штаті сертифікованих фахівців.</p>
+                    
+                    <p>Технічний паспорт на об'єкт нерухомого майна скріплюється печаткою сертифікованого фахівця і підприємства.</p>
+                </div>
+            </div>
+
+            <div class="section-group">
+                <button class="collapsible" onclick="toggleCollapsible(this)">
+                    <span>💰 Оцінка нерухомості і земельних ділянок</span>
+                    <span class="collapsible-arrow">▼</span>
+                </button>
+                <div class="collapsible-content">
+                    <p>Ми надаємо професійні послуги з оцінки ринкової вартості нерухомого майна та земельних ділянок. Оцінка проводиться сертифікованими експертами з дотриманням всіх законодавчих вимог.</p>
+                </div>
+            </div>
+
+            <div class="section-group">
+                <button class="collapsible" onclick="toggleCollapsible(this)">
+                    <span>🏗️ Проектування будівництва і реконструкції</span>
+                    <span class="collapsible-arrow">▼</span>
+                </button>
+                <div class="collapsible-content">
+                    <h4>📄 Розробка робочого проекту:</h4>
+                    <ul>
+                        <li>Архітектурно-будівельне проектування</li>
+                        <li>Проектування опалення та вентиляції</li>
+                        <li>Проектування водопроводу та каналізації</li>
+                        <li>Проектування внутрішнього електропостачання і електроосвітлення</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem;">👨‍⚕️ Здійснення авторського нагляду будівництва:</h4>
+                    <ul>
+                        <li>Контроль над чітким дотримань проектних рішень і технології реконструкції</li>
+                        <li>Внесення в робочі проекти креслення коригувань, що виникли під час реконструкції</li>
+                        <li>Консультації та контроль за дотриманням державних будівельних норм</li>
+                        <li>Оформлення журналу авторського нагляду</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem;">🔍 Здійснення технічного нагляду будівництва:</h4>
+                    <ul>
+                        <li>Здійснення контролю за будівництвом</li>
+                        <li>Ухвалення участі в огляді прихованих робіт</li>
+                        <li>Контроль і обчислення обсягів виконаних робіт</li>
+                        <li>Фіксування недоліків для їх усунення</li>
+                        <li>Контроль за документацією та сертифікацією матеріалів</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-group">
+                <button class="collapsible" onclick="toggleCollapsible(this)">
+                    <span>📍 Землевпорядні роботи</span>
+                    <span class="collapsible-arrow">▼</span>
+                </button>
+                <div class="collapsible-content">
+                    <ul>
+                        <li>Приватизація земельної ділянки</li>
+                        <li>Отримання земельної ділянки в оренду</li>
+                        <li>Отримання кадастрового номера</li>
+                        <li>Отримання довідок з поземельної книги</li>
+                        <li>Отримання довідок про правовий статус земельної ділянки</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-group">
+                <button class="collapsible" onclick="toggleCollapsible(this)">
+                    <span>⚖️ Юридичні послуги</span>
+                    <span class="collapsible-arrow">▼</span>
+                </button>
+                <div class="collapsible-content">
+                    <h4>📚 Консультація в сфері нерухомості:</h4>
+                    <ul>
+                        <li>Допомога з введенням в експлуатацію самовільно побудованих об'єктів</li>
+                        <li>Консультування з питань проведення технічної інвентаризації</li>
+                        <li>Консультування з питань поділу (виділення) нових об'єктів</li>
+                        <li>Консультування з питань здійснення проектування та авторського нагляду</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem;">🌾 Консультація із земельних питань:</h4>
+                    <ul>
+                        <li>Землеустрою та державного земельного кадастру</li>
+                        <li>Правовідносин земель сільськогосподарського призначення</li>
+                        <li>Прав і обов'язків власників земельних ділянок</li>
+                        <li>Захисту прав на землю та розгляд земельних спорів</li>
+                        <li>Оформлення права власності на землю</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem;">🏛️ Інші послуги:</h4>
+                    <ul>
+                        <li>Реєстрація права власності на нерухоме майно та земельні ділянки</li>
+                        <li>Представництво інтересів в судах України (всіх інстанцій)</li>
+                        <li>Представництво інтересів в органах державної влади й місцевого самоврядування</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem; background: linear-gradient(135deg, rgba(30, 64, 175, 0.05), rgba(15, 118, 110, 0.05)); text-align: center;">
+                <p style="margin-bottom: 1rem;">Ви також можете отримати <strong>безкоштовну правову консультацію</strong> у нас в офісі!</p>
+                <button class="btn btn-primary" onclick="document.getElementById('contacts').scrollIntoView()">Записатися на консультацію</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="alt-bg" id="pricing">
+        <div class="container">
+            <h2>Ціни на послуги</h2>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Технічна інвентаризація об'єкта нерухомого майна</h3>
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Послуга</th>
+                        <th>Вартість</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Технічний паспорт на квартиру</td>
+                        <td><strong>500 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Технічний паспорт на житловий будинок</td>
+                        <td><strong>від 800 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Технічний паспорт на гараж</td>
+                        <td><strong>400 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Технічний паспорт на нежитловий фонд</td>
+                        <td><strong>від 2,5 грн / м²</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Ринкова оцінка об'єкта нерухомого майна</h3>
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Послуга</th>
+                        <th>Вартість</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Оцінка квартири</td>
+                        <td><strong>300 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Оцінка житлового будинку</td>
+                        <td><strong>400 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Оцінка об'єкта нежитлового фонду</td>
+                        <td><strong>від 400 грн.</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Технічні висновки</h3>
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Послуга</th>
+                        <th>Вартість</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Технічний висновок після реконструкції (про стан конструкцій)</td>
+                        <td><strong>від 1200 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Технічний висновок про можливість реконструкції</td>
+                        <td><strong>від 1200 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Технічний висновок про можливість розділу будівель на 2 адмінадреси</td>
+                        <td><strong>від 1800 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Технічний висновок про проведену перепланування</td>
+                        <td><strong>від 1200 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Технічний висновок про можливість перепланування</td>
+                        <td><strong>від 1200 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Технічний висновок про переведення з житлового в нежитловий фонд</td>
+                        <td><strong>від 1800 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Технічний висновок на пам'ятках архітектури</td>
+                        <td><strong>договірна</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Проектні роботи</h3>
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Послуга</th>
+                        <th>Вартість</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Робочий проект на нове будівництво</td>
+                        <td><strong>від 3500 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Робочий проект на реконструкцію</td>
+                        <td><strong>від 3500 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Робочі креслення на перепланування та переоснащення</td>
+                        <td><strong>від 3500 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Ескізи про наміри забудови</td>
+                        <td><strong>від 2000 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Виготовлення містобудівного розрахунку</td>
+                        <td><strong>від 2300 грн.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Оформлення візуалізації наміри будівництва</td>
+                        <td><strong>від 1900 грн.</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="card" style="margin-top: 2rem; text-align: center; background: linear-gradient(135deg, rgba(30, 64, 175, 0.05), rgba(15, 118, 110, 0.05));">
+                <p style="margin-bottom: 1rem;"><strong>Вказані ціни є приблизними і можуть змінюватися залежно від складності робіт.</strong></p>
+                <p>Для точної кошторису зв'яжіться з нами!</p>
+                <button class="btn btn-primary" onclick="document.getElementById('contacts').scrollIntoView()">Отримати кошторис</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts">
+        <div class="container">
+            <h2>Контакти і форма звернення</h2>
+            
+            <div class="contact-wrapper">
+                <div class="contact-info-box">
+                    <div class="contact-item">
+                        <span class="contact-label">📞 Телефони:</span>
+                        <div class="contact-value">
+                            <div>- роб. <a href="tel:+380577808987">+380(57)780-89-87</a></div>
+                            <div>- моб. <a href="tel:+380660115999">+380(66)011-59-99</a></div>
+                            <div>- моб. <a href="tel:+380962613628">+380(96)261-36-28</a></div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-label">📍 Адреса:</span>
+                        <div class="contact-value">
+                            м. Харків, пл. Конституції 1<br>
+                            (Палац Праці)<br>
+                            3 під'їзд, 6 поверх, офіс 36-22
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-label">🕐 Часи роботи:</span>
+                        <div class="contact-value">
+                            з 9:00 до 17:00<br>
+                            <em>Сб.-Нд.: вихідний</em>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-label">✉️ Електронна пошта:</span>
+                        <div class="contact-value">
+                            <a href="mailto:info@city-center.org.ua">info@city-center.org.ua</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-label">📱 Слідкуйте за нами:</span>
+                        <div class="social-links">
+                            <a href="#facebook" title="Facebook">f</a>
+                            <a href="#instagram" title="Instagram">📷</a>
+                            <a href="#viber" title="Viber">Viber</a>
+                            <a href="https://t.me/Testdigitalagency2bot" title="Telegram" target="_blank">✈️</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item" style="margin-top: 2rem;">
+                        <a href="https://t.me/Testdigitalagency2bot" class="btn btn-primary" style="display: inline-block; width: 100%;" target="_blank">💬 Чат з нами в Telegram</a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <h3 style="margin-bottom: 1.5rem;">Напишіть нам якщо у Вас є запитання:</h3>
+                    
+                    <div class="form-group">
+                        <label for="name">Ім'я <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required placeholder="Ваше ім'я">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+380...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Електронна пошта <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="ваша.пошта@приклад.ua">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Повідомлення <span class="required">*</span></label>
+                        <textarea id="message" name="message" required placeholder="Опишіть вашу проблему або запит..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit">📧 Відправити повідомлення</button>
+                    </div>
+
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 1rem;">Протягом робочого дня ми вам зателефонуємо і надамо консультацію.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>📋 Послуги</h4>
+                <ul>
+                    <li><a href="#services">Технічна інвентаризація</a></li>
+                    <li><a href="#services">Оцінка нерухомості</a></li>
+                    <li><a href="#services">Проектування</a></li>
+                    <li><a href="#services">Юридичні послуги</a></li>
+                    <li><a href="#services">Землевпорядні роботи</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>🏢 Компанія</h4>
+                <ul>
+                    <li><a href="#about">Про нас</a></li>
+                    <li><a href="#services">Послуги</a></li>
+                    <li><a href="#pricing">Ціни</a></li>
+                    <li><a href="#contacts">Контакти</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>📞 Контакти</h4>
+                <ul>
+                    <li><a href="tel:+380577808987">+380(57)780-89-87</a></li>
+                    <li><a href="tel:+380660115999">+380(66)011-59-99</a></li>
+                    <li><a href="tel:+380962613628">+380(96)261-36-28</a></li>
+                    <li><a href="mailto:info@city-center.org.ua">info@city-center.org.ua</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>🔗 Слідкуйте за нами</h4>
+                <div class="social-links">
+                    <a href="#facebook" title="Facebook">f</a>
+                    <a href="#instagram" title="Instagram">📷</a>
+                    <a href="#viber" title="Viber">V</a>
+                    <a href="#telegram" title="Telegram">✈️</a>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">Залишайте відгуки про нашу роботу в соціальних мережах!</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Приватне бюро технічної інвентаризації «Міський центр нерухомості». Всі права захищені.</p>
+            <p>Розташовано в м. Харків, пл. Конституції 1, офіс 36-22</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Collapsible Sections
+        function toggleCollapsible(button) {
+            const content = button.nextElementSibling;
+            button.classList.toggle('active');
+            content.classList.toggle('show');
+        }
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active Navigation Link
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Telegram Bot Configuration
+        const TELEGRAM_BOT_TOKEN = '8603654173:AAG-rrl-POazfn2kLxu9KDoSqYkS0U5E4yI';
+        const TELEGRAM_CHAT_ID = '601357387';
+
+        // Function to send message to Telegram
+        async function sendToTelegram(name, phone, email, message) {
+            const text = `📋 *Нове повідомлення з веб-сайту*\n\n` +
+                        `👤 *Ім'я:* ${name}\n` +
+                        `📞 *Телефон:* ${phone}\n` +
+                        `📧 *Email:* ${email}\n` +
+                        `💬 *Повідомлення:*\n${message}\n\n` +
+                        `🕐 *Час:* ${new Date().toLocaleString('uk-UA')}`;
+
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: text,
+                        parse_mode: 'Markdown'
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Помилка при відправці повідомлення');
+                }
+
+                return true;
+            } catch (error) {
+                console.error('Telegram API Error:', error);
+                return false;
+            }
+        }
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+
+            // Validation
+            if (!name || !phone || !email || !message) {
+                alert('Будь ласка, заповніть всі поля!');
+                return;
+            }
+
+            // Show loading state
+            button.textContent = '⏳ Відправлення...';
+            button.disabled = true;
+
+            // Send to Telegram
+            const success = await sendToTelegram(name, phone, email, message);
+
+            if (success) {
+                button.textContent = '✓ Повідомлення відправлено!';
+                button.style.backgroundColor = '#10b981';
+                
+                // Reset form after 2 seconds
+                setTimeout(() => {
+                    this.reset();
+                    button.textContent = originalText;
+                    button.disabled = false;
+                    button.style.backgroundColor = '';
+                    alert('✅ Спасибо за ваше повідомлення! Ми отримали вашу заявку і зв\'яжемося з вами найближчим часом.');
+                }, 2000);
+            } else {
+                button.textContent = '❌ Помилка при відправці';
+                button.style.backgroundColor = '#ef4444';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.disabled = false;
+                    button.style.backgroundColor = '';
+                    alert('❌ Помилка при відправці повідомлення. Будь ласка, спробуйте ще раз або зв\'яжіться з нами по телефону.');
+                }, 2000);
+            }
+        });
+
+        // Search Functionality (Basic)
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value.toLowerCase();
+                if (query) {
+                    alert(`Пошук за: "${query}"\n\nБільше інформації знайдіть в розділах послуг!`);
+                    this.value = '';
+                }
+            }
+        });
+
+        // Intersection Observer for Fade-in Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Scroll to top button functionality
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY;
+            if (scrollPosition > 300) {
+                // Could add "scroll to top" button here
+            }
+        });
+
+        // Initialize page animations
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
